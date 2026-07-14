@@ -42,9 +42,21 @@ public class Player : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.tag == "Deadline")
+        switch (other.tag)
         {
-            Destroy(gameObject);
+            case "Deadline":
+                GameManager.instance.GameOver();
+                Destroy(gameObject);
+                break;
+            
+            case "Pipe":
+                GameManager.instance.GameOver();
+                Destroy(gameObject);
+                break;
+            
+            case "ScoreTrigger":
+                GameManager.instance.AddScore(1);
+                break;
         }
     }
 }
