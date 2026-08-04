@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
@@ -20,6 +21,8 @@ public class GameManager : MonoBehaviour
 
     public GameObject gameoverUI;
     public TMP_Text scoreText;
+    public TMP_Text bestScoreText;
+
 
     private void Start()
     {
@@ -38,6 +41,19 @@ public class GameManager : MonoBehaviour
     {
         scoreText.text = score.ToString();
         gameoverUI.SetActive(true);
+        
+        
+        int currentScore = score;
+        int bestScore = PlayerPrefs.GetInt("BestScore");
+
+        if (currentScore > bestScore)
+        {
+            bestScore = currentScore;
+        }
+        
+        PlayerPrefs.SetInt("BestScore", bestScore);
+        
+        bestScoreText.text = bestScore.ToString();
     }
 
 
@@ -48,7 +64,7 @@ public class GameManager : MonoBehaviour
 
 
 
-private IEnumerator StartTimer()
+    private IEnumerator StartTimer()
     {
         timer = 0;
         
@@ -58,6 +74,24 @@ private IEnumerator StartTimer()
             timer++;
         }
     }
-    
-    
+
+
+
+
+    public void OnRestartButton()
+    {
+        SceneManager.LoadScene(1);
+    }
+
+    public void OnTitleButton()
+    {
+        SceneManager.LoadScene(0);
+    }
+
+
+
+
+
+
+
 }
